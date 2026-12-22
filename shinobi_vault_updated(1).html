@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d12">
+<title>Shinobi Vault — Naruto Card Collection</title>
+<style>
+:root{--bg:#100d12;--panel:#1b161e;--panel2:#241c26;--red:#d52b3e;--gold:#e6bd75;--muted:#b9adb9;--line:#3a2b36}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#32131d 0,#100d12 42%);color:#f8f1f4;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 18px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800}
+h1{margin:7px 0 3px;font-size:29px;letter-spacing:1.5px}.sub{color:var(--muted);font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 17px}
+.stat,.panel{background:linear-gradient(145deg,#251c27,#18141b);border:1px solid var(--line);border-radius:15px}
+.stat{padding:13px 8px;text-align:center}.stat b{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+button{border:0;border-radius:11px;padding:12px 13px;font-weight:750;font-size:13px;cursor:pointer}
+.primary{background:var(--red);color:white}.secondary{background:#302430;color:#f8edf2;border:1px solid #59404b}
+.search{width:100%;background:#1b161e;color:white;border:1px solid var(--line);border-radius:11px;padding:13px;font-size:14px;margin:0 0 12px}
+.filters{display:flex;gap:7px;overflow:auto;padding-bottom:12px}.chip{white-space:nowrap;background:#241c26;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 12px;font-size:12px}.chip.active{background:#63202e;color:white;border-color:#a33b4b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:linear-gradient(155deg,#271e29,#17131a);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.art{height:180px;background:repeating-linear-gradient(135deg,#241923,#241923 12px,#2d2029 12px,#2d2029 24px);display:flex;align-items:center;justify-content:center;color:#8e7a89;font-size:12px;text-align:center;padding:10px}
+.art img{width:100%;height:100%;object-fit:cover}
+.info{padding:10px}.id{font-size:10px;color:var(--gold);letter-spacing:1px;font-weight:800}.name{font-weight:800;font-size:16px;margin:3px 0 7px;overflow-wrap:anywhere}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.tag{background:#5d1d2a;color:#ffdce2;padding:4px 7px;border-radius:99px;font-size:10px}
+.cardBtns{display:flex;gap:6px;margin-top:9px}.cardBtns button{flex:1;padding:7px 5px;font-size:11px;background:#302430;color:#eee;border:1px solid #4a3945}
+.empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed #59404b;border-radius:14px}
+footer{text-align:center;color:#806f7b;font-size:11px;padding:22px}
+dialog{background:#1b161e;color:#fff;border:1px solid #67404d;border-radius:17px;width:min(92%,430px);padding:19px}
+dialog::backdrop{background:#000b}.formrow{margin:10px 0}.formrow label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.formrow input,.formrow select{width:100%;padding:11px;background:#100d12;color:white;border:1px solid var(--line);border-radius:9px}
+.modalBtns{display:flex;gap:8px;margin-top:16px}.modalBtns button{flex:1}
+.smallnote{font-size:11px;color:var(--muted);line-height:1.5}
+.suggestions{display:none;background:#241c26;border:1px solid #59404b;border-radius:10px;margin-top:6px;overflow:hidden;max-height:190px;overflow-y:auto}
+.suggestions.show{display:block}.suggestion{display:block;width:100%;text-align:left;background:transparent;color:#fff;border-radius:0;border-bottom:1px solid #3a2b36;padding:10px 12px}
+.suggestion:last-child{border-bottom:0}.suggestion small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.directory{margin:18px 0 5px;padding:14px}.directoryHead{display:flex;align-items:center;justify-content:space-between;gap:10px}.directoryHead h2{font-size:16px;margin:0}.directorySearch{width:100%;margin:12px 0 10px;padding:11px;background:#100d12;color:white;border:1px solid var(--line);border-radius:9px}
+.directoryList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:310px;overflow:auto}
+.directoryItem{background:#302430;color:#f8edf2;border:1px solid #4a3945;text-align:left;padding:9px;font-size:12px}.directoryItem span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:210px}.directoryList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="kicker">PERSONAL COLLECTOR EDITION</div><h1>SHINOBI VAULT</h1><div class="sub">My Naruto Card Collection</div></header>
+<main class="wrap">
+  <section class="stats">
+    <div class="stat"><b id="total">0</b><span>TOTAL CARDS</span></div>
+    <div class="stat"><b id="unique">0</b><span>CHARACTERS</span></div>
+    <div class="stat"><b id="legendary">0</b><span>LEGENDARY</span></div>
+  </section>
+  <div class="actions">
+    <button class="primary" id="addBtn">＋ Add a card</button>
+    <button class="secondary" id="shareBtn">↗ Share showcase</button>
+  </div>
+  <input class="search" id="search" placeholder="Search your shinobi..." autocomplete="off">
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="All">All cards</button>
+    <button class="chip" data-filter="Legendary">Legendary</button>
+    <button class="chip" data-filter="Rare">Rare</button>
+    <button class="chip" data-filter="Common">Common</button>
+  </div>
+  <section class="grid" id="grid"></section>
+
+  <section class="panel directory">
+    <div class="directoryHead"><h2>🍥 Naruto character directory</h2><span class="smallnote" id="directoryCount"></span></div>
+    <input class="directorySearch" id="directorySearch" placeholder="Find a character or clan..." autocomplete="off">
+    <div class="directoryList" id="directoryList"></div>
+    <p class="smallnote">Tap any character to add them to your card collection.</p>
+  </section>
+  <footer>Believe it. Dattebayo! 🍥<br>Your collection is stored on this device's browser.</footer>
+</main>
+<dialog id="editor">
+  <h2 id="dialogTitle" style="margin:0 0 5px">Add a card</h2>
+  <p class="smallnote">Start typing a name to get character guesses and spelling corrections.</p>
+  <form id="cardForm">
+    <div class="formrow"><label for="cardName">Character name</label><input id="cardName" required maxlength="45" placeholder="e.g. Itachi Uchiha" autocomplete="off"><div class="suggestions" id="nameSuggestions"></div><div class="smallnote" id="correctionNote" aria-live="polite"></div></div>
+    <div class="formrow"><label for="cardRarity">Rarity</label><select id="cardRarity"><option>Legendary</option><option>Rare</option><option>Common</option></select></div>
+    <div class="formrow"><label for="cardImage">Card photo (optional)</label><input id="cardImage" type="file" accept="image/*"></div>
+    <div class="smallnote" id="numberHint">A unique number will be assigned automatically.</div>
+    <div class="modalBtns"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit">Save card</button></div>
+  </form>
+</dialog>
+<script>
+const KEY='shinobiVaultCardsV1';
+const characters=[
+['Naruto Uzumaki','Uzumaki · Hokage'],['Sasuke Uchiha','Uchiha'],['Sakura Haruno','Medical ninja · Team 7'],['Kakashi Hatake','Team 7 · Hokage'],['Itachi Uchiha','Uchiha · Akatsuki'],['Madara Uchiha','Uchiha'],['Obito Uchiha','Uchiha · Akatsuki'],['Shisui Uchiha','Uchiha'],['Hinata Hyuga','Hyuga'],['Neji Hyuga','Hyuga'],['Rock Lee','Team Guy'],['Might Guy','Team Guy'],['Tenten','Team Guy'],['Gaara','Kazekage'],['Temari','Sand Village'],['Kankuro','Sand Village'],['Shikamaru Nara','Nara · Hokage aide'],['Ino Yamanaka','Yamanaka'],['Choji Akimichi','Akimichi'],['Asuma Sarutobi','Leaf ninja'],['Kurenai Yuhi','Leaf ninja'],['Kiba Inuzuka','Inuzuka'],['Shino Aburame','Aburame'],['Iruka Umino','Academy instructor'],['Jiraiya','Legendary Sannin'],['Tsunade','Legendary Sannin · Hokage'],['Orochimaru','Legendary Sannin'],['Minato Namikaze','Fourth Hokage'],['Kushina Uzumaki','Uzumaki'],['Hashirama Senju','First Hokage · Senju'],['Tobirama Senju','Second Hokage · Senju'],['Hiruzen Sarutobi','Third Hokage'],['Danzo Shimura','Root'],['Konan','Akatsuki'],['Pain (Nagato)','Akatsuki'],['Kisame Hoshigaki','Akatsuki'],['Deidara','Akatsuki'],['Sasori','Akatsuki'],['Hidan','Akatsuki'],['Kakuzu','Akatsuki'],['Zetsu','Akatsuki'],['Kabuto Yakushi','Sound ninja'],['Killer B','Cloud Village · Jinchuriki'],['A (Fourth Raikage)','Cloud Village'],['Onoki','Third Tsuchikage'],['Mei Terumi','Fifth Mizukage'],['Rin Nohara','Team Minato'],['Yamato','Team Kakashi'],['Boruto Uzumaki','Next generation'],['Sarada Uchiha','Next generation']
+];
+let cards=[];let filter='All';let editing=null;let pendingImage='';
+try{cards=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){cards=[]}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(cards));render()}
+function nextId(){let n=1;const used=new Set(cards.map(c=>c.id));while(used.has('NAR-'+String(n).padStart(3,'0')))n++;return 'NAR-'+String(n).padStart(3,'0')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normal(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function distance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old}}return row[b.length]}
+function characterMatches(query){
+ const q=normal(query);if(!q)return [];
+ return characters.map(([name,detail])=>{const n=normal(name),first=normal(name.split(' ')[0]);let score=n.includes(q)?0:first.startsWith(q)?1:distance(q,n.split(' ')[0]);return {name,detail,score,n}})
+ .filter(x=>x.score<=Math.max(2,Math.floor(q.length*.34))||x.n.includes(q))
+ .sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name)).slice(0,7);
+}
+function render(){
+ $('total').textContent=cards.length;
+ $('unique').textContent=new Set(cards.map(c=>c.name.toLowerCase())).size;
+ $('legendary').textContent=cards.filter(c=>c.rarity==='Legendary').length;
+ const q=$('search').value.trim().toLowerCase();
+ const shown=cards.filter(c=>(filter==='All'||c.rarity===filter)&&(!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)));
+ $('grid').innerHTML=shown.length?shown.map(c=>`<article class="card">
+ <div class="art">${c.image?`<img src="${c.image}" alt="${esc(c.name)} card">`:`<span>Upload your<br>${esc(c.name)} card photo</span>`}</div>
+ <div class="info"><div class="id">${esc(c.id)}</div><div class="name">${esc(c.name)}</div><div class="meta"><span class="tag">${esc(c.rarity)}</span><span>SHINOBI</span></div>
+ <div class="cardBtns"><button onclick="editCard('${c.id}')">Edit</button><button onclick="deleteCard('${c.id}')">Delete</button></div></div></article>`).join(''):`<div class="empty"><div style="font-size:28px">🃏</div><b>No cards here yet</b><p>Add your first card to start your showcase.</p></div>`;
+}
+function renderDirectory(){
+ const q=normal($('directorySearch').value);
+ const shown=characters.filter(([name,detail])=>!q||normal(name+' '+detail).includes(q));
+ $('directoryCount').textContent=shown.length+' characters';
+ $('directoryList').innerHTML=shown.map(([name,detail])=>`<button class="directoryItem" type="button" data-character="${esc(name)}">${esc(name)}<span>${esc(detail)}</span></button>`).join('')||'<p class="smallnote">No matching characters.</p>';
+}
+function showNameSuggestions(){
+ const value=$('cardName').value.trim(),box=$('nameSuggestions');
+ if(!value){box.classList.remove('show');box.innerHTML='';$('correctionNote').textContent='';return}
+ const matches=characterMatches(value);
+ box.innerHTML=matches.map(x=>`<button type="button" class="suggestion" data-pick="${esc(x.name)}">${esc(x.name)}<small>${esc(x.detail)}</small></button>`).join('');
+ box.classList.toggle('show',matches.length>0);
+ const exact=characters.find(([name])=>normal(name)===normal(value));
+ const best=matches[0];
+ $('correctionNote').textContent=!exact&&best&&best.score>0?'Did you mean '+best.name+'? Choose a suggestion to correct it.':'';
+}
+function chooseCharacter(name){$('cardName').value=name;$('nameSuggestions').classList.remove('show');$('correctionNote').textContent='Character selected: '+name}
+function openAdd(prefill=''){editing=null;pendingImage='';$('dialogTitle').textContent='Add a card';$('cardName').value=prefill;$('cardRarity').value='Legendary';$('cardImage').value='';$('numberHint').textContent='Your next unique number: '+nextId();$('correctionNote').textContent='';$('nameSuggestions').classList.remove('show');$('editor').showModal();if(prefill)showNameSuggestions()}
+function editCard(id){const c=cards.find(x=>x.id===id);if(!c)return;editing=id;pendingImage=c.image||'';$('dialogTitle').textContent='Edit card';$('cardName').value=c.name;$('cardRarity').value=c.rarity;$('cardImage').value='';$('numberHint').textContent='Collector number: '+c.id+' (does not change)';$('nameSuggestions').classList.remove('show');$('editor').showModal()}
+function deleteCard(id){if(confirm('Remove this card from your showcase?')){cards=cards.filter(c=>c.id!==id);save()}}
+window.editCard=editCard;window.deleteCard=deleteCard;
+$('addBtn').onclick=()=>openAdd();$('cancelBtn').onclick=()=>$('editor').close();
+$('cardName').addEventListener('input',showNameSuggestions);
+$('nameSuggestions').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)chooseCharacter(b.dataset.pick)});
+$('directorySearch').addEventListener('input',renderDirectory);
+$('directoryList').addEventListener('click',e=>{const b=e.target.closest('[data-character]');if(b)openAdd(b.dataset.character)});
+$('cardImage').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('Please choose an image under 3 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>pendingImage=r.result;r.readAsDataURL(f)});
+$('cardForm').addEventListener('submit',e=>{e.preventDefault();let name=$('cardName').value.trim();if(!name)return;
+ const exact=characters.find(([n])=>normal(n)===normal(name));
+ const best=characterMatches(name)[0];
+ if(!exact&&best&&best.score<=2){if(confirm('Use the suggested spelling "'+best.name+'" instead of "'+name+'"?'))name=best.name}
+ if(editing){const c=cards.find(x=>x.id===editing);c.name=name;c.rarity=$('cardRarity').value;c.image=pendingImage}else{cards.push({id:nextId(),name,rarity:$('cardRarity').value,image:pendingImage})}
+ save();$('editor').close()});
+$('search').addEventListener('input',render);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('shareBtn').onclick=async()=>{const text='🃏 SHINOBI VAULT — My Naruto Card Collection\n'+cards.map(c=>`${c.id} · ${c.name} (${c.rarity})`).join('\n')+'\nTotal cards: '+cards.length;if(navigator.share){try{await navigator.share({title:'My Naruto Card Collection',text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Your collection list was copied. Paste it into a message to share!')}else{prompt('Copy your collection list:',text)}};
+render();renderDirectory();
+</script>
+</body></html>
